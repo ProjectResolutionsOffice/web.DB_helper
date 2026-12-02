@@ -4,15 +4,12 @@ const path = require('path');
 const filesToCopy = [
   'robots.txt',
   'ads.txt',
-  'googleef03e757e46e8c03.html',
-  'erd_icon.png',
+  'googleef03e757e46e8c03.html', // Search Console 소유 확인
   '_headers', // Netlify 보안 헤더
   'favicon.ico', // /favicon.ico 기본 요청용
   'og-image.png', // 공유 미리보기 이미지 (절대 주소로 참조)
   'sitemap.xml',
-  //'webicon.svg',
   // 여기에 복사하고 싶은 다른 파일이 있다면 추가하세요.
-  // 'metadata.json', 
 ];
 
 const distDir = path.join(__dirname, 'dist');
