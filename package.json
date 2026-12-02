@@ -12,13 +12,16 @@
     "react-konva": "^19.0.10"
   },
   "devDependencies": {
+    "@parcel/packager-raw-url": "^2.16.4",
+    "@parcel/transformer-webmanifest": "^2.16.4",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "parcel": "^2.15.4",
     "process": "^0.11.10",
     "typescript": "^5.5.3"
   },
-    "scripts": {
-    "start": "parcel index.html",
-    "build": "parcel build index.html && node copy-static-files.js"  }
+  "scripts": {
+    "start": "parcel index.html erd-guide.html sql-guide.html privacy.html",
+    "build": "parcel build index.html erd-guide.html sql-guide.html privacy.html --no-source-maps && node copy-static-files.js"
+  }
 }

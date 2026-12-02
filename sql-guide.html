@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>테이블 만들기: CREATE·ALTER TABLE과 자료형 | DB도우미</title>
+    <meta name="description" content="MySQL 기준으로 CREATE TABLE과 ALTER TABLE 문법, 자주 쓰는 자료형, NOT NULL·DEFAULT·기본 키·외래 키 제약 조건을 예시와 함께 정리했습니다.">
+    <meta name="theme-color" content="#1F2328">
+    <link rel="canonical" href="https://pro-db-helper.netlify.app/sql-guide.html" />
+    <meta property="og:title" content="테이블 만들기: CREATE·ALTER TABLE과 자료형 | DB도우미" />
+    <meta property="og:image" content="https://pro-db-helper.netlify.app/og-image.png" />
+    <meta property="og:type" content="article" />
+    <meta name="google-adsense-account" content="ca-pub-7755577807872579" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="webicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="doc-page">
+    <header class="app-bar">
+      <a class="brand" href="/">DB도우미</a>
+      <a class="app-bar-link" href="/">SQL 만들러 가기</a>
+    </header>
+    <main>
+      <article class="doc">
+        <h1>테이블 만들기: CREATE·ALTER TABLE과 자료형</h1>
+        <p class="meta">MySQL·MariaDB 문법 기준</p>
+        <p class="lede">ERD를 다 그렸다면 이제 엔티티를 테이블로 옮길 차례입니다. 테이블을 만드는 <code>CREATE TABLE</code>, 만든 테이블을 고치는 <code>ALTER TABLE</code>, 그리고 컬럼마다 정해야 하는 자료형과 제약 조건을 정리했습니다.</p>
+
+        <h2>CREATE TABLE의 생김새</h2>
+        <p>테이블 이름 뒤 괄호 안에 컬럼을 한 줄에 하나씩, 쉼표로 구분해 적습니다. 각 줄은 <strong>컬럼 이름, 자료형, 제약 조건</strong> 순서입니다. 마지막에 기본 키를 지정합니다.</p>
+<pre><code>CREATE TABLE `professor` (
+  `professor_id` INT NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(50) NOT NULL,
+  `email` VARCHAR(100),
+  `hired_on` DATE,
+  PRIMARY KEY (`professor_id`)
+);</code></pre>
+        <ul>
+          <li>이름을 감싼 백틱(`)은 MySQL에서 식별자를 표시하는 기호입니다. <code>order</code>처럼 SQL 예약어와 겹치는 이름도 백틱으로 감싸면 쓸 수 있습니다.</li>
+          <li>문장 끝의 세미콜론(;)은 SQL 문 하나가 끝났다는 표시입니다.</li>
+        </ul>
+
+        <h2>자주 쓰는 자료형</h2>
+        <p>자료형은 컬럼에 어떤 종류의 값을 얼마나 담을지 정합니다. 값보다 너무 크게 잡으면 공간이 낭비되고, 너무 작게 잡으면 값이 들어가지 않습니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">자료형</th><th scope="col">담는 값</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td><code>INT</code></td><td>정수 (약 ±21억)</td><td>번호, 수량, 나이</td></tr>
+              <tr><td><code>BIGINT</code></td><td>아주 큰 정수</td><td>조회 수, 로그 번호처럼 매우 많이 늘어나는 번호</td></tr>
+              <tr><td><code>DECIMAL(10,2)</code></td><td>정확한 소수 (전체 10자리 중 소수 2자리)</td><td>금액, 학점 평균</td></tr>
+              <tr><td><code>VARCHAR(n)</code></td><td>최대 n글자의 문자열</td><td>이름, 이메일, 제목</td></tr>
+              <tr><td><code>CHAR(n)</code></td><td>항상 n글자인 문자열</td><td>국가 코드(KR), 성별 코드처럼 길이가 고정된 값</td></tr>
+              <tr><td><code>TEXT</code></td><td>긴 문자열</td><td>게시글 본문, 메모</td></tr>
+              <tr><td><code>DATE</code></td><td>날짜</td><td>생년월일, 입사일</td></tr>
+              <tr><td><code>DATETIME</code></td><td>날짜와 시각</td><td>주문 시각, 가입 시각</td></tr>
+              <tr><td><code>BOOLEAN</code></td><td>참/거짓 (MySQL에서는 0과 1)</td><td>탈퇴 여부, 공개 여부</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">돈 계산에는 <code>FLOAT</code>나 <code>DOUBLE</code> 대신 <code>DECIMAL</code>을 쓰세요. 부동소수점은 0.1 같은 값을 정확히 담지 못해 합계가 조금씩 어긋날 수 있습니다.</p>
+
+        <h2>제약 조건</h2>
+        <dl>
+          <dt><code>NOT NULL</code></dt>
+          <dd>값을 비워 둘 수 없게 합니다. 이름처럼 반드시 있어야 하는 컬럼에 붙입니다. DB도우미에서는 "NULL 허용" 체크를 끄면 붙습니다.</dd>
+          <dt><code>DEFAULT 값</code></dt>
+          <dd>값을 넣지 않았을 때 자동으로 들어갈 값입니다. 가입 시각에 <code>DEFAULT CURRENT_TIMESTAMP</code>를 주면 행을 추가한 시각이 자동으로 기록됩니다.</dd>
+          <dt><code>PRIMARY KEY</code></dt>
+          <dd>행 하나를 유일하게 구별하는 컬럼입니다. 자동으로 중복과 NULL이 금지됩니다. 여러 컬럼을 묶어 <code>PRIMARY KEY (`a`, `b`)</code>처럼 복합 키를 만들 수도 있습니다.</dd>
+          <dt><code>UNIQUE</code></dt>
+          <dd>기본 키는 아니지만 중복되면 안 되는 컬럼에 붙입니다. 이메일, 학번처럼 겹치면 안 되는 값에 씁니다.</dd>
+          <dt><code>AUTO_INCREMENT</code></dt>
+          <dd>행을 추가할 때마다 번호를 1씩 늘려 자동으로 채웁니다. 보통 정수형 기본 키에 씁니다.</dd>
+          <dt><code>FOREIGN KEY</code></dt>
+          <dd>다른 테이블의 기본 키를 가리키게 해서, 존재하지 않는 값을 넣지 못하게 막습니다. ERD의 관계를 테이블로 옮길 때 씁니다.</dd>
+        </dl>
+
+        <h2>외래 키로 관계 잇기</h2>
+        <p>교수 한 명이 강의 여러 개를 담당하는 1:N 관계라면, N쪽인 강의 테이블에 교수 번호를 외래 키로 둡니다.</p>
+<pre><code>CREATE TABLE `course` (
+  `course_id` INT NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(100) NOT NULL,
+  `credit` INT NOT NULL DEFAULT 3,
+  `professor_id` INT NOT NULL,
+  PRIMARY KEY (`course_id`),
+  FOREIGN KEY (`professor_id`) REFERENCES `professor` (`professor_id`)
+);</code></pre>
+        <p>외래 키가 가리키는 <code>professor</code> 테이블이 먼저 만들어져 있어야 합니다. 그래서 테이블은 <strong>다른 테이블이 참조하는 쪽부터</strong> 만듭니다. DB도우미의 SQL 만들기는 테이블 하나씩 만드는 문장을 생성하므로, 외래 키 줄은 위 예시처럼 직접 덧붙이면 됩니다.</p>
+
+        <h2>ALTER TABLE: 만든 테이블 고치기</h2>
+        <p>이미 만든 테이블에 컬럼을 더하거나 고치거나 지울 때는 <code>ALTER TABLE</code>을 씁니다.</p>
+<pre><code>-- 컬럼 추가
+ALTER TABLE `professor` ADD COLUMN `office` VARCHAR(20);
+
+-- 컬럼 자료형 변경
+ALTER TABLE `professor` MODIFY COLUMN `email` VARCHAR(200);
+
+-- 컬럼 삭제
+ALTER TABLE `professor` DROP COLUMN `hired_on`;</code></pre>
+        <ul>
+          <li><code>MODIFY COLUMN</code>은 컬럼 정의 전체를 다시 적는 명령입니다. 원래 <code>NOT NULL</code>이었던 컬럼이라면 바꿀 때도 <code>NOT NULL</code>을 함께 적어야 유지됩니다.</li>
+          <li><code>DROP COLUMN</code>은 그 컬럼의 데이터까지 지우며 되돌릴 수 없습니다. 실제 데이터가 있는 테이블에서는 백업을 먼저 해 두세요.</li>
+          <li>PostgreSQL에서는 자료형 변경을 <code>ALTER COLUMN 컬럼 TYPE 자료형</code>으로 씁니다. DBMS마다 문법이 조금씩 다릅니다.</li>
+        </ul>
+
+        <h2>ERD에서 테이블로 옮기는 순서</h2>
+        <ol class="steps">
+          <li>엔티티 하나를 테이블 하나로 만들고, 속성을 컬럼으로 옮깁니다.</li>
+          <li>컬럼마다 자료형과 <code>NOT NULL</code> 여부를 정합니다.</li>
+          <li>기본 키를 정합니다. 마땅한 값이 없으면 <code>AUTO_INCREMENT</code> 번호를 둡니다.</li>
+          <li>1:N 관계는 N쪽 테이블에 외래 키 컬럼을 추가합니다.</li>
+          <li>N:M 관계는 중간 테이블을 만들고, 양쪽 기본 키를 외래 키로 넣어 복합 기본 키로 묶습니다.</li>
+          <li>참조되는 테이블부터 순서대로 <code>CREATE TABLE</code>을 실행합니다.</li>
+        </ol>
+
+        <div class="more">
+          <a href="/">DB도우미에서 SQL 만들기</a>
+          <a href="erd-guide.html">이전 글: ERD 기초</a>
+        </div>
+      </article>
+    </main>
+    <footer class="doc-footer">
+      <nav aria-label="사이트 안내">
+        <a href="/">ERD 그리기</a>
+        <a href="erd-guide.html">ERD 기초</a>
+        <a href="sql-guide.html">SQL 기초</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="mailto:autocoding.pro@gmail.com">문의</a>
+      </nav>
+      <p>© 2025 PRO(ProjectResolutionsOffice)</p>
+    </footer>
+  </body>
+</html>

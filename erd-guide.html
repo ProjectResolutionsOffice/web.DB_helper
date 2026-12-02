@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ERD 기초: 엔티티, 관계, 카디널리티 | DB도우미</title>
+    <meta name="description" content="ERD를 처음 배우는 학생을 위한 안내. 엔티티와 속성, 관계, 카디널리티, 기본 키와 외래 키, 다대다 관계를 푸는 방법을 예시와 함께 설명합니다.">
+    <meta name="theme-color" content="#1F2328">
+    <link rel="canonical" href="https://pro-db-helper.netlify.app/erd-guide.html" />
+    <meta property="og:title" content="ERD 기초: 엔티티, 관계, 카디널리티 | DB도우미" />
+    <meta property="og:image" content="https://pro-db-helper.netlify.app/og-image.png" />
+    <meta property="og:type" content="article" />
+    <meta name="google-adsense-account" content="ca-pub-7755577807872579" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="webicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="doc-page">
+    <header class="app-bar">
+      <a class="brand" href="/">DB도우미</a>
+      <a class="app-bar-link" href="/">ERD 그리러 가기</a>
+    </header>
+    <main>
+      <article class="doc">
+        <h1>ERD 기초: 엔티티, 관계, 카디널리티</h1>
+        <p class="meta">데이터베이스 수업을 처음 듣는 학생을 위한 안내</p>
+        <p class="lede">ERD(Entity Relationship Diagram, 개체-관계 다이어그램)는 데이터베이스에 무엇을 저장하고, 그것들이 서로 어떻게 이어지는지를 그림으로 정리한 설계도입니다. 테이블을 만들기 전에 ERD부터 그리면 빠진 데이터나 꼬인 관계를 미리 찾을 수 있습니다.</p>
+
+        <h2>1. 엔티티: 저장할 대상 찾기</h2>
+        <p>엔티티는 데이터로 관리할 "대상"입니다. 요구사항 문장에서 <strong>여러 건이 쌓이고, 각각을 구별해야 하는 명사</strong>를 찾으면 됩니다.</p>
+        <p>예를 들어 "학생은 여러 강의를 수강 신청할 수 있고, 강의는 교수 한 명이 담당한다"라는 요구사항에서 엔티티 후보는 <strong>학생</strong>, <strong>강의</strong>, <strong>교수</strong>입니다. "수강 신청"은 학생과 강의 사이에서 일어나는 일이므로 관계에 가깝습니다.</p>
+        <p>엔티티인지 헷갈릴 때는 이렇게 물어보세요.</p>
+        <ul>
+          <li>이것에 대해 따로 저장할 정보가 두 가지 이상 있는가? (학생: 학번, 이름, 학과…)</li>
+          <li>이것이 여러 개 존재하고, 하나하나를 구별해야 하는가?</li>
+          <li>단순히 다른 엔티티의 성질 하나에 불과하지 않은가? (학과 이름만 저장한다면 학생의 속성이고, 학과마다 위치·전화번호까지 관리한다면 엔티티입니다)</li>
+        </ul>
+
+        <h2>2. 속성: 엔티티가 가진 정보</h2>
+        <p>속성(Attribute)은 엔티티 하나가 가진 정보 항목입니다. 테이블로 옮기면 컬럼이 됩니다. 학생 엔티티라면 학번, 이름, 학년, 이메일이 속성입니다.</p>
+        <p>속성을 정할 때 주의할 점은 다음과 같습니다.</p>
+        <ul>
+          <li><strong>값을 하나만 담게 나눕니다.</strong> "연락처"에 전화번호와 이메일을 함께 넣지 말고 두 속성으로 나눕니다.</li>
+          <li><strong>계산할 수 있는 값은 보통 저장하지 않습니다.</strong> 생년월일이 있으면 나이는 계산할 수 있습니다.</li>
+          <li><strong>다른 엔티티를 가리키는 정보는 관계로 표현합니다.</strong> 강의 엔티티에 "담당 교수 이름"을 속성으로 적기보다, 강의와 교수를 관계로 잇습니다.</li>
+        </ul>
+
+        <h2>3. 기본 키: 한 건을 콕 집어내는 값</h2>
+        <p>기본 키(Primary Key)는 엔티티의 기록 하나를 유일하게 구별하는 속성입니다. 학생의 학번처럼 <strong>중복되지 않고, 비어 있지 않으며, 잘 바뀌지 않는</strong> 값이 좋습니다. 이름은 동명이인이 있으므로 기본 키로 쓰기 어렵습니다.</p>
+        <p>마땅한 값이 없을 때는 1, 2, 3처럼 자동으로 늘어나는 번호(<code>AUTO_INCREMENT</code>)를 기본 키로 둡니다. 두 개 이상의 속성을 묶어서 기본 키로 쓸 수도 있는데, 이를 복합 키라고 합니다.</p>
+
+        <h2>4. 관계: 엔티티를 잇는 선</h2>
+        <p>관계는 두 엔티티가 서로 어떤 연관을 갖는지 나타냅니다. 첸 표기법에서는 마름모 안에 동사를 적고(학생 ― <em>수강한다</em> ― 강의), 까마귀발 표기법에서는 두 엔티티를 바로 선으로 잇고 선 끝에 기호를 붙입니다. DB도우미에서는 마름모(Action) 도형과 까마귀발 기호를 함께 쓸 수 있습니다.</p>
+        <p>관계는 연결되는 개수에 따라 세 가지로 나눕니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">종류</th><th scope="col">뜻</th><th scope="col">예시</th></tr></thead>
+            <tbody>
+              <tr><td>1:1</td><td>한쪽 하나가 다른 쪽 하나와만 연결</td><td>사원 ― 사원증</td></tr>
+              <tr><td>1:N</td><td>한쪽 하나가 다른 쪽 여러 개와 연결</td><td>교수 ― 강의 (교수 한 명이 강의 여러 개를 담당)</td></tr>
+              <tr><td>N:M</td><td>양쪽 모두 여러 개와 연결</td><td>학생 ― 강의 (학생은 여러 강의를, 강의는 여러 학생을)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>5. 카디널리티와 참여도</h2>
+        <p>카디널리티는 관계에서 <strong>최대 몇 개</strong>까지 연결되는지(하나 또는 여러 개)를, 참여도(선택성)는 <strong>최소 몇 개</strong>가 있어야 하는지(0 또는 1)를 말합니다. 까마귀발 표기법은 이 두 가지를 선 끝의 기호 두 개로 함께 나타냅니다.</p>
+        <ul>
+          <li>세로 막대(|)는 "하나", 동그라미(○)는 "0", 세 갈래 발(까마귀발)은 "여러 개"를 뜻합니다.</li>
+          <li>엔티티에 붙은 쪽 기호가 최댓값, 바깥쪽 기호가 최솟값입니다.</li>
+          <li>그래서 ○와 까마귀발이 함께 있으면 "0개 이상", |와 |가 함께 있으면 "정확히 하나"입니다.</li>
+        </ul>
+        <p class="note">읽는 요령: 선 끝의 기호는 <strong>그 기호가 붙은 엔티티가 상대편 하나에 대해 몇 개인지</strong>를 말합니다. 교수 ―― 강의 선에서 강의 쪽 끝에 "0개 이상"이 붙어 있다면 "교수 한 명은 강의를 0개 이상 담당한다"고 읽습니다.</p>
+
+        <h2>6. 외래 키: 관계를 테이블로 옮기기</h2>
+        <p>ERD의 관계는 테이블에서 외래 키(Foreign Key)로 구현합니다. 외래 키는 다른 테이블의 기본 키 값을 가리키는 컬럼입니다.</p>
+        <ul>
+          <li><strong>1:N 관계</strong>는 N쪽 테이블에 1쪽의 기본 키를 외래 키로 넣습니다. 강의 테이블에 <code>professor_id</code> 컬럼을 두는 식입니다.</li>
+          <li><strong>1:1 관계</strong>는 어느 한쪽에 외래 키를 두고, 그 컬럼에 중복을 막는 <code>UNIQUE</code> 제약을 겁니다. 보통 없을 수도 있는 쪽(선택 쪽)에 둡니다.</li>
+          <li><strong>N:M 관계</strong>는 외래 키 하나로 표현할 수 없어서 중간 테이블을 새로 만듭니다.</li>
+        </ul>
+
+        <h2>7. 다대다 관계 풀기</h2>
+        <p>학생과 강의는 N:M 관계입니다. 학생 테이블에 강의 번호를 넣으면 한 학생이 여러 강의를 들을 때 컬럼이 모자라고, 강의 테이블에 학생 번호를 넣어도 같은 문제가 생깁니다. 그래서 둘 사이에 <strong>수강</strong> 테이블을 만들어 1:N 관계 두 개로 나눕니다.</p>
+<pre><code>학생 (학번 PK, 이름, 학과)
+강의 (강의번호 PK, 강의명, 학점)
+수강 (학번 FK, 강의번호 FK, 신청일, 성적)
+      └ 기본 키: (학번, 강의번호)</code></pre>
+        <p>이렇게 하면 "학생 한 명은 수강 기록을 0개 이상 갖고, 수강 기록 하나는 정확히 한 학생에게 속한다"는 1:N 관계와, 강의 쪽의 같은 관계 두 개로 정리됩니다. 신청일이나 성적처럼 "학생과 강의가 만나서 생기는 정보"는 이 중간 테이블에 저장합니다.</p>
+
+        <h2>8. 자주 하는 실수</h2>
+        <ul>
+          <li><strong>관계를 속성으로 적는 실수</strong>: 주문 엔티티에 "회원 이름"을 속성으로 넣으면, 회원이 이름을 바꿀 때 모든 주문을 고쳐야 합니다. 회원과의 관계로 표현하세요.</li>
+          <li><strong>N:M을 그대로 두는 실수</strong>: 개념 설계 단계에서는 괜찮지만, 테이블로 옮길 때는 반드시 중간 테이블로 풀어야 합니다.</li>
+          <li><strong>선 양 끝을 반대로 읽는 실수</strong>: 기호는 붙어 있는 엔티티의 개수를 말합니다. 헷갈리면 "상대편 하나당 이쪽은 몇 개?"라고 소리 내어 읽어 보세요.</li>
+          <li><strong>기본 키 없이 그리는 실수</strong>: 엔티티마다 한 건을 구별할 기본 키를 먼저 정해 두면, 관계를 외래 키로 옮길 때 훨씬 수월합니다.</li>
+        </ul>
+
+        <h2>직접 그려 보기</h2>
+        <p>위의 학생·강의·수강 예시를 DB도우미에서 그대로 그려 보세요. Entity 세 개를 놓고 관계 두 개를 이은 뒤, 수강 쪽 끝을 "0개 이상", 학생·강의 쪽 끝을 "정확히 하나"로 바꾸면 됩니다.</p>
+        <div class="more">
+          <a href="/">DB도우미에서 그려 보기</a>
+          <a href="sql-guide.html">다음 글: 테이블 만들기</a>
+        </div>
+      </article>
+    </main>
+    <footer class="doc-footer">
+      <nav aria-label="사이트 안내">
+        <a href="/">ERD 그리기</a>
+        <a href="erd-guide.html">ERD 기초</a>
+        <a href="sql-guide.html">SQL 기초</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="mailto:autocoding.pro@gmail.com">문의</a>
+      </nav>
+      <p>© 2025 PRO(ProjectResolutionsOffice)</p>
+    </footer>
+  </body>
+</html>

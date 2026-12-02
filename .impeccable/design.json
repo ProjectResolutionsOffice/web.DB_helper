@@ -1,0 +1,635 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T07:44:56.874Z",
+  "title": "Design System: DB도우미",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Board Ink",
+        "canonical": "oklch(25.4% 0.011 254.0)",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#24272B",
+          "#41454B",
+          "#62676C",
+          "#858A90",
+          "#ABAEB3",
+          "#CFD1D4",
+          "#EEEEEF"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "oklch(43.8% 0.019 248.3)",
+        "tonalRamp": [
+          "#090B0E",
+          "#21272D",
+          "#3D464F",
+          "#5E6771",
+          "#818A94",
+          "#A8AFB6",
+          "#CDD1D6",
+          "#EDEFF0"
+        ]
+      },
+      "ink-mute": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(55.1% 0.018 248.1)",
+        "tonalRamp": [
+          "#090B0E",
+          "#21272D",
+          "#3E464E",
+          "#5E6770",
+          "#818A94",
+          "#A8AFB6",
+          "#CDD1D5",
+          "#EDEFF0"
+        ]
+      },
+      "ink-line": {
+        "role": "neutral",
+        "displayName": "Line Graphite",
+        "canonical": "oklch(49.6% 0.016 248.2)",
+        "tonalRamp": [
+          "#090B0E",
+          "#22272C",
+          "#3E464D",
+          "#5F676F",
+          "#828A93",
+          "#A9AFB5",
+          "#CED1D5",
+          "#EDEFF0"
+        ]
+      },
+      "board": {
+        "role": "neutral",
+        "displayName": "Enamel Board",
+        "canonical": "oklch(97.5% 0.003 128.5)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262725",
+          "#444544",
+          "#656665",
+          "#888988",
+          "#ADAEAD",
+          "#D1D1D0",
+          "#EEEEEE"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#AEAEAE",
+          "#D1D1D1",
+          "#EEEEEE"
+        ]
+      },
+      "tray": {
+        "role": "neutral",
+        "displayName": "Aluminium Tray",
+        "canonical": "oklch(88.6% 0.008 241.7)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#242729",
+          "#414649",
+          "#62676A",
+          "#858A8D",
+          "#ABAEB1",
+          "#CFD1D3",
+          "#EEEEEF"
+        ]
+      },
+      "tray-hi": {
+        "role": "neutral",
+        "displayName": "Tray Highlight",
+        "canonical": "oklch(94.1% 0.004 236.5)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#252728",
+          "#434547",
+          "#646668",
+          "#87898B",
+          "#ACAEAF",
+          "#D0D1D2",
+          "#EEEEEF"
+        ]
+      },
+      "tray-lo": {
+        "role": "neutral",
+        "displayName": "Tray Shadow Edge",
+        "canonical": "oklch(75.3% 0.012 243.7)",
+        "tonalRamp": [
+          "#090B0D",
+          "#23272A",
+          "#40464B",
+          "#61676C",
+          "#838A90",
+          "#AAAFB3",
+          "#CED1D4",
+          "#EDEEEF"
+        ]
+      },
+      "frame": {
+        "role": "neutral",
+        "displayName": "Aluminium Frame",
+        "canonical": "oklch(84.9% 0.009 247.9)",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#24272A",
+          "#41464A",
+          "#62676B",
+          "#858A8E",
+          "#ABAEB2",
+          "#CFD1D3",
+          "#EEEEEF"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule Grey",
+        "canonical": "oklch(90.1% 0.008 241.7)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#242729",
+          "#424649",
+          "#62676A",
+          "#858A8D",
+          "#ABAEB1",
+          "#CFD1D3",
+          "#EEEEEF"
+        ]
+      },
+      "sheet-wash": {
+        "role": "neutral",
+        "displayName": "Sheet Wash",
+        "canonical": "oklch(96.3% 0.003 228.8)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252727",
+          "#444546",
+          "#656667",
+          "#88898A",
+          "#ADAEAF",
+          "#D0D1D1",
+          "#EEEEEE"
+        ]
+      },
+      "control-edge": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "oklch(80.1% 0.012 243.7)",
+        "tonalRamp": [
+          "#090B0D",
+          "#23272A",
+          "#40464B",
+          "#61676C",
+          "#838A90",
+          "#AAAFB3",
+          "#CED1D4",
+          "#EDEEEF"
+        ]
+      },
+      "control-edge-hover": {
+        "role": "neutral",
+        "displayName": "Control Edge Hover",
+        "canonical": "oklch(70.8% 0.014 244.3)",
+        "tonalRamp": [
+          "#090B0D",
+          "#22272B",
+          "#3F464C",
+          "#60676E",
+          "#828A91",
+          "#A9AFB4",
+          "#CED1D4",
+          "#EDEEF0"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "oklch(91.0% 0.008 241.7)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#242729",
+          "#424649",
+          "#62676A",
+          "#858A8D",
+          "#ABAEB1",
+          "#CFD1D3",
+          "#EEEEEF"
+        ]
+      },
+      "chalk-mute": {
+        "role": "neutral",
+        "displayName": "Chalk Mute",
+        "canonical": "oklch(75.9% 0.015 244.8)",
+        "tonalRamp": [
+          "#090B0E",
+          "#22272C",
+          "#3E464D",
+          "#5F676E",
+          "#828A92",
+          "#A9AFB4",
+          "#CED1D5",
+          "#EDEFF0"
+        ]
+      },
+      "chalk-tab": {
+        "role": "neutral",
+        "displayName": "Tab Chalk",
+        "canonical": "oklch(80.4% 0.013 248.0)",
+        "tonalRamp": [
+          "#090B0D",
+          "#23272B",
+          "#40464C",
+          "#61676D",
+          "#838A91",
+          "#AAAEB3",
+          "#CED1D4",
+          "#EDEEEF"
+        ]
+      },
+      "marker-green": {
+        "role": "primary",
+        "displayName": "Marker Green",
+        "canonical": "oklch(56.3% 0.120 158.5)",
+        "tonalRamp": [
+          "#001104",
+          "#003314",
+          "#00572B",
+          "#007A4B",
+          "#3A9F6D",
+          "#7FBF9A",
+          "#B8DBC6",
+          "#E6F2EA"
+        ]
+      },
+      "marker-green-text": {
+        "role": "primary",
+        "displayName": "Entity Text Green",
+        "canonical": "oklch(48.5% 0.102 159.6)",
+        "tonalRamp": [
+          "#001005",
+          "#003118",
+          "#005531",
+          "#227751",
+          "#4B9C73",
+          "#87BC9E",
+          "#BCD9C8",
+          "#E7F2EB"
+        ]
+      },
+      "marker-green-tint": {
+        "role": "primary",
+        "displayName": "Entity Tint",
+        "canonical": "oklch(89.9% 0.037 161.5)",
+        "tonalRamp": [
+          "#060D09",
+          "#1A2B22",
+          "#334B3F",
+          "#536D5F",
+          "#769182",
+          "#A0B3A9",
+          "#C9D4CE",
+          "#ECF0ED"
+        ]
+      },
+      "marker-blue": {
+        "role": "primary",
+        "displayName": "Marker Blue",
+        "canonical": "oklch(50.2% 0.164 259.0)",
+        "tonalRamp": [
+          "#000827",
+          "#002061",
+          "#003D9A",
+          "#2262C2",
+          "#4787EB",
+          "#81AFF6",
+          "#B8D3FC",
+          "#E5EFFE"
+        ]
+      },
+      "marker-blue-text": {
+        "role": "primary",
+        "displayName": "Action Text Blue",
+        "canonical": "oklch(44.2% 0.143 259.2)",
+        "tonalRamp": [
+          "#000924",
+          "#00225A",
+          "#08408F",
+          "#2E63B6",
+          "#5188DE",
+          "#88AFED",
+          "#BBD3F6",
+          "#E7EFFC"
+        ]
+      },
+      "marker-blue-tint": {
+        "role": "primary",
+        "displayName": "Action Tint",
+        "canonical": "oklch(89.2% 0.038 257.0)",
+        "tonalRamp": [
+          "#070B12",
+          "#1D2734",
+          "#384659",
+          "#58677C",
+          "#7B8AA0",
+          "#A4AFBF",
+          "#CBD2DB",
+          "#ECEFF2"
+        ]
+      },
+      "marker-red": {
+        "role": "primary",
+        "displayName": "Marker Red",
+        "canonical": "oklch(55.4% 0.185 27.7)",
+        "tonalRamp": [
+          "#230000",
+          "#580000",
+          "#8F0000",
+          "#B92420",
+          "#E35045",
+          "#F58C80",
+          "#FDC0B7",
+          "#FFE8E5"
+        ]
+      },
+      "marker-red-text": {
+        "role": "primary",
+        "displayName": "Attribute Text Red",
+        "canonical": "oklch(48.6% 0.163 27.8)",
+        "tonalRamp": [
+          "#210000",
+          "#530000",
+          "#870004",
+          "#B0332C",
+          "#DA5A4F",
+          "#ED9186",
+          "#F8C2BA",
+          "#FEE9E6"
+        ]
+      },
+      "marker-red-tint": {
+        "role": "primary",
+        "displayName": "Attribute Tint",
+        "canonical": "oklch(88.4% 0.041 25.4)",
+        "tonalRamp": [
+          "#120808",
+          "#34201F",
+          "#593D3A",
+          "#7C5D5A",
+          "#A1807C",
+          "#C0A7A5",
+          "#DBCDCC",
+          "#F2EDEC"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The SQL sheet heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The DB도우미 brand in the app bar (16px at ≤760px)."
+      },
+      "shape-label": {
+        "displayName": "Shape Label",
+        "purpose": "Names drawn inside shapes on the canvas, in each type's text ink; the in-place editor matches it."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default page text and inputs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons and tabs; field labels and table headers use 700 in Soft Ink."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Generated SQL and SQL-value inputs (type, default) only."
+      },
+      "fine": {
+        "displayName": "Fine",
+        "purpose": "Footer text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tray-lip",
+        "value": "0 2px 4px rgba(31, 35, 40, .14)",
+        "purpose": "The tray's short drop onto the board below."
+      },
+      {
+        "name": "control-rest",
+        "value": "0 1px 2px rgba(31, 35, 40, .14)",
+        "purpose": "Buttons sitting on the tray."
+      },
+      {
+        "name": "control-lift",
+        "value": "0 3px 6px rgba(31, 35, 40, .16)",
+        "purpose": "Button hover, paired with a 1px rise."
+      },
+      {
+        "name": "floating-hint",
+        "value": "0 2px 6px rgba(31, 35, 40, .2)",
+        "purpose": "The ink relationship-mode hint floating over the board."
+      },
+      {
+        "name": "sheet",
+        "value": "0 1px 2px rgba(31, 35, 40, .06)",
+        "purpose": "The SQL sheet on the board-coloured page."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px rgba(31, 95, 191, .18)",
+        "purpose": "Input focus halo alongside a marker-blue border."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid #1F5FBF; outline-offset: 2px",
+        "purpose": "Global :focus-visible ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2, .7, .2, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "duration-control",
+        "value": "120ms",
+        "purpose": "Buttons, inputs, icon buttons, choice pills, footer links."
+      },
+      {
+        "name": "duration-tab",
+        "value": "150ms",
+        "purpose": "App-bar mode tabs."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration: 0s",
+        "purpose": "Applied to everything under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "footer-stack",
+        "value": "1180px"
+      },
+      {
+        "name": "narrow",
+        "value": "760px"
+      }
+    ],
+    "canvas": {
+      "shapeStroke": "3px rest, 5px selected",
+      "shapeFill": "#FFFFFF rest, type tint selected",
+      "relationshipLine": "2.5px #5B636B rest, 4px #1F2328 selected, 14px hit area",
+      "cardinality": "2px #1F2328 crow's-foot strokes",
+      "entityCorner": "6px",
+      "defaultSizes": {
+        "Entity": "150x75",
+        "Attribute": "150x75",
+        "Action": "120x120"
+      },
+      "board": "3000x2000 logical, plain enamel, no grid",
+      "exportBackground": "#FFFFFF"
+    }
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default paper tile on the aluminium tray; used for edit and tool actions.",
+      "html": "<button class=\"ds-btn\">되돌리기</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid #B8BFC5; border-radius: 6px; background: #FFFFFF; color: #1F2328; font-family: \"Pretendard Variable\", Pretendard, \"Malgun Gothic\", sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 35, 40, .14); transition: transform .12s cubic-bezier(.2,.7,.2,1), box-shadow .12s cubic-bezier(.2,.7,.2,1), border-color .12s cubic-bezier(.2,.7,.2,1); } @media (hover: hover) { .ds-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(31, 35, 40, .16); border-color: #9AA2A9; } } .ds-btn:active { transform: translateY(0); box-shadow: none; background: #F0F2F3; } .ds-btn:focus-visible { outline: 2px solid #1F5FBF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Button On",
+      "kind": "button",
+      "refersTo": "button-on",
+      "description": "Pressed tool or current choice: the whole face fills with ink.",
+      "html": "<button class=\"ds-btn-on\" aria-pressed=\"true\">관계 추가</button>",
+      "css": ".ds-btn-on { display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border: 1px solid #1F2328; border-radius: 6px; background: #1F2328; color: #F6F7F5; font-family: \"Pretendard Variable\", Pretendard, \"Malgun Gothic\", sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 35, 40, .14); } .ds-btn-on:focus-visible { outline: 2px solid #1F5FBF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled commit action (SQL 생성).",
+      "html": "<button class=\"ds-btn-primary\">SQL 생성</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border: 1px solid #1F2328; border-radius: 6px; background: #1F2328; color: #F6F7F5; font-family: \"Pretendard Variable\", Pretendard, \"Malgun Gothic\", sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 35, 40, .14); transition: background-color .12s cubic-bezier(.2,.7,.2,1), transform .12s cubic-bezier(.2,.7,.2,1); } @media (hover: hover) { .ds-btn-primary:hover { background: #2D333A; border-color: #2D333A; transform: translateY(-1px); } } .ds-btn-primary:active { background: #14171B; transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid #1F5FBF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Marker Button",
+      "kind": "custom",
+      "refersTo": "button",
+      "description": "Signature: shape-adding button wearing its shape glyph in the marker ink it draws with.",
+      "html": "<div class=\"ds-tray\"><button class=\"ds-marker\"><svg viewBox=\"0 0 22 16\" width=\"22\" height=\"16\" aria-hidden=\"true\" style=\"color:#1E8A5A\"><rect x=\"1.5\" y=\"1.5\" width=\"19\" height=\"13\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/></svg>Entity</button><button class=\"ds-marker\"><svg viewBox=\"0 0 18 18\" width=\"18\" height=\"18\" aria-hidden=\"true\" style=\"color:#1F5FBF\"><path d=\"M9 1.8L16.2 9 9 16.2 1.8 9z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></svg>Action</button><button class=\"ds-marker\"><svg viewBox=\"0 0 22 16\" width=\"22\" height=\"16\" aria-hidden=\"true\" style=\"color:#C8352E\"><ellipse cx=\"11\" cy=\"8\" rx=\"9.5\" ry=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/></svg>Attribute</button></div>",
+      "css": ".ds-tray { display: flex; gap: 6px; padding: 9px 20px; background: #D5DADE; border-top: 1px solid #E9ECEE; border-bottom: 1px solid #A9B0B6; box-shadow: 0 2px 4px rgba(31, 35, 40, .14); } .ds-marker { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid #B8BFC5; border-radius: 6px; background: #FFFFFF; color: #1F2328; font-family: \"Pretendard Variable\", Pretendard, \"Malgun Gothic\", sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 35, 40, .14); transition: transform .12s cubic-bezier(.2,.7,.2,1), box-shadow .12s cubic-bezier(.2,.7,.2,1); } .ds-marker svg { flex-shrink: 0; } @media (hover: hover) { .ds-marker:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(31, 35, 40, .16); border-color: #9AA2A9; } } .ds-marker:focus-visible { outline: 2px solid #1F5FBF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Mode Tabs",
+      "kind": "nav",
+      "refersTo": "mode-tab",
+      "description": "ERD / SQL tabs in the ink app bar; the active tab is an enamel tile.",
+      "html": "<header class=\"ds-appbar\"><span class=\"ds-brand\">DB도우미</span><nav class=\"ds-tabs\"><button class=\"ds-tab is-on\">ERD 그리기</button><button class=\"ds-tab\">SQL 만들기</button></nav></header>",
+      "css": ".ds-appbar { display: flex; align-items: center; gap: 28px; height: 52px; padding: 0 20px; background: #1F2328; color: #F6F7F5; font-family: \"Pretendard Variable\", Pretendard, \"Malgun Gothic\", sans-serif; } .ds-brand { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; } .ds-tabs { display: flex; gap: 4px; } .ds-tab { height: 34px; padding: 0 14px; border: 0; border-radius: 6px; background: transparent; color: #B9C0C7; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color .15s cubic-bezier(.2,.7,.2,1), color .15s cubic-bezier(.2,.7,.2,1); } @media (hover: hover) { .ds-tab:hover { color: #F6F7F5; background: rgba(246, 247, 245, .08); } } .ds-tab.is-on { background: #F6F7F5; color: #1F2328; } .ds-tab:focus-visible { outline: 2px solid #8DB4F0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Paper field on the SQL sheet; marker-blue border and halo on focus.",
+      "html": "<label class=\"ds-field\"><span>테이블 이름</span><input class=\"ds-input\" type=\"text\" placeholder=\"예: student\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: \"Pretendard Variable\", Pretendard, \"Malgun Gothic\", sans-serif; } .ds-field span { font-size: 14px; font-weight: 700; color: #4A535C; } .ds-input { height: 40px; padding: 0 12px; border: 1px solid #C4CACF; border-radius: 6px; background: #FFFFFF; color: #1F2328; font: inherit; font-size: 15px; transition: border-color .12s cubic-bezier(.2,.7,.2,1), box-shadow .12s cubic-bezier(.2,.7,.2,1); } .ds-input::placeholder { color: #7D858C; } .ds-input:hover { border-color: #9AA2A9; } .ds-input:focus { outline: none; border-color: #1F5FBF; box-shadow: 0 0 0 3px rgba(31, 95, 191, .18); }"
+    },
+    {
+      "name": "Choice Row",
+      "kind": "chip",
+      "refersTo": "choice-row",
+      "description": "Segmented radio pills (ADD / MODIFY / DROP); the chosen pill fills with ink.",
+      "html": "<div class=\"ds-choice\"><label class=\"is-on\">ADD</label><label>MODIFY</label><label>DROP</label></div>",
+      "css": ".ds-choice { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid #DADFE3; border-radius: 8px; background: #F1F3F4; font-family: \"Pretendard Variable\", Pretendard, \"Malgun Gothic\", sans-serif; } .ds-choice label { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 6px; font-size: 14px; font-weight: 600; color: #1F2328; cursor: pointer; transition: background-color .12s cubic-bezier(.2,.7,.2,1), color .12s cubic-bezier(.2,.7,.2,1); } .ds-choice label:hover { background: rgba(31, 35, 40, .06); } .ds-choice label.is-on { background: #1F2328; color: #F6F7F5; }"
+    },
+    {
+      "name": "SQL Output",
+      "kind": "card",
+      "refersTo": "sql-output",
+      "description": "Ink code panel with a header bar and quiet copy button.",
+      "html": "<div class=\"ds-out\"><div class=\"ds-out-head\">생성된 SQL<button class=\"ds-btn-quiet\">SQL 복사</button></div><pre>CREATE TABLE student (\n  id INT PRIMARY KEY\n);</pre></div>",
+      "css": ".ds-out { border-radius: 6px; background: #1F2328; color: #E9EDF0; overflow: hidden; font-family: \"Pretendard Variable\", Pretendard, \"Malgun Gothic\", sans-serif; } .ds-out-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 16px; border-bottom: 1px solid #343B42; font-size: 13px; font-weight: 700; color: #A9B2BA; } .ds-out pre { margin: 0; padding: 16px; overflow-x: auto; font-family: ui-monospace, \"Cascadia Mono\", Consolas, \"D2Coding\", monospace; font-size: 14px; line-height: 1.65; } .ds-btn-quiet { height: 30px; padding: 0 10px; border: 1px solid #4A535C; border-radius: 6px; background: transparent; color: #DDE2E6; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-btn-quiet:hover { background: rgba(255, 255, 255, .08); border-color: #8D959C; } .ds-btn-quiet:active { background: rgba(255, 255, 255, .14); } .ds-btn-quiet:focus-visible { outline: 2px solid #8DB4F0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Board Shapes",
+      "kind": "custom",
+      "refersTo": "board",
+      "description": "Chen notation on plain enamel: marker-ink outlines, tint fill only when selected.",
+      "html": "<div class=\"ds-board\"><svg viewBox=\"0 0 520 110\" width=\"520\" height=\"110\" role=\"img\" aria-label=\"Entity, Action and Attribute shapes\"><rect x=\"10\" y=\"18\" width=\"150\" height=\"75\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E8A5A\" stroke-width=\"3\"/><text x=\"85\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#17704A\">학생</text><line x1=\"160\" y1=\"55\" x2=\"200\" y2=\"55\" stroke=\"#5B636B\" stroke-width=\"2.5\"/><path d=\"M260 0 L320 55 L260 110 L200 55 Z\" fill=\"#CCDDF5\" stroke=\"#1F5FBF\" stroke-width=\"5\"/><text x=\"260\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1A4FA0\">수강</text><line x1=\"320\" y1=\"55\" x2=\"360\" y2=\"55\" stroke=\"#5B636B\" stroke-width=\"2.5\"/><ellipse cx=\"435\" cy=\"55\" rx=\"75\" ry=\"37.5\" fill=\"#FFFFFF\" stroke=\"#C8352E\" stroke-width=\"3\"/><text x=\"435\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#A82B25\">학번</text></svg></div>",
+      "css": ".ds-board { padding: 24px; background: #F6F7F5; border: 10px solid #C9CED3; font-family: \"Pretendard Variable\", Pretendard, \"Malgun Gothic\", sans-serif; } .ds-board svg { display: block; max-width: 100%; height: auto; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lecture-Room Whiteboard",
+    "overview": "The ERD is drawn on the board the student already copies from in class. Shapes are marker-ink outlines on enamel white, never filled pastel blobs, so a saved PNG reads like the professor's board or a textbook figure. The chrome around the board is the room itself: an ink-dark app bar overhead, an aluminium marker tray holding the tools, an aluminium frame around a plain enamel surface, and a slim ink footer.\n\nDensity is that of a working tool: the board and the SQL sheet own almost the whole viewport, the bars are thin, and every control sits in the tray. One workhorse sans (Pretendard) carries all interface text; SQL is set in monospace because it is code. Colour has exactly one job beyond ink and greys: the three marker inks distinguish the three notation types (Entity, Action, Attribute), matching what students learned.\n\nThe confirmed rejection is the category default for diagram tools: pastel-filled shapes on a grey dot grid with a blue SaaS accent. The board carries no grid at all.",
+    "keyCharacteristics": [
+      "Ink, aluminium and enamel neutrals; three marker inks reserved for notation type.",
+      "Shape = type, tint fill = state; selection deepens, it never recolours.",
+      "Plain gridless board inside an aluminium frame.",
+      "One sans for everything, monospace only for SQL.",
+      "Flat surfaces; the only shadows are the tray's lip and the controls sitting on it."
+    ],
+    "rules": [
+      {
+        "name": "The Three Markers Rule",
+        "body": "Green, blue and red belong to Entity, Action and Attribute. They never become generic accents, status colours or decoration; blue's second role as the focus ring is the one sanctioned exception.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tint Is State Rule",
+        "body": "A shape's resting fill is paper white. Selection fills it with its own marker's tint and thickens the stroke; the hue of a shape never changes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Code Is Mono Rule",
+        "body": "Monospace appears only where the content is SQL or an SQL value (data type, default). Labels about code stay in Pretendard.",
+        "section": "typography"
+      },
+      {
+        "name": "The Markers Don't Float Rule",
+        "body": "Nothing drawn on the board casts a shadow. Short, soft shadows belong to physical objects in the room (tray, controls, a floating note), never to ink.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do draw every board shape as a paper-white fill with a 3px marker-ink stroke in its type's colour, and label it in that type's darker text ink at 18px bold.",
+      "Do show selection by filling with the type's tint and thickening the stroke to 5px (lines to 4px in full ink).",
+      "Do give any new shape-adding control the inline glyph of its shape in that shape's marker ink.",
+      "Do show an active tool or current choice as a full ink fill with enamel text.",
+      "Do keep hover effects inside `@media (hover: hover)` so touch devices don't get stuck hover states.",
+      "Do wrap the tray by whole groups and stack wide tables into labelled rows at ≤760px rather than scrolling sideways.",
+      "Do render only one ad unit, sized for the viewport."
+    ],
+    "donts": [
+      "Don't put a grid, dots or texture on the board; it is plain enamel.",
+      "Don't fill shapes with pastel colour at rest or add shadows to anything drawn on the board.",
+      "Don't use marker green, blue or red as general UI accents, status colours or decoration.",
+      "Don't introduce a second sans or a display face; Pretendard carries everything that is not SQL.",
+      "Don't use monospace for anything that is not SQL."
+    ]
+  }
+}
