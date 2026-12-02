@@ -22,6 +22,7 @@
   },
   "scripts": {
     "start": "parcel index.html erd-guide.html sql-guide.html privacy.html",
+    "prebuild": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "parcel build index.html erd-guide.html sql-guide.html privacy.html --no-source-maps && node copy-static-files.js"
   }
 }
